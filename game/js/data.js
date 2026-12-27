@@ -104,7 +104,7 @@ const MISSIONS = {
       steps: [{ run: 'F', t: 'Drive the cold boxes to the parish church', cargo: 'Vaccines' }, { go: 'E', t: 'Go to the substation' }, { fix: 'E', t: 'Rebalance the feeder with the crew' }, { get: 3, near: 'E', what: 'cut logs', t: 'Collect the cut logs from the crew' }],
       q: 'You have the logs. The clinic is always cut first. What do you push for?',
       opts: [
-        { t: 'A public schedule of cuts, checked by residents', d: 'The utility publishes who is cut and when. Residents and the clinic check it each week.', need: 26, l: { 4: 9, 6: 9, 2: 5 }, n: { light: 14, health: 8 }, push: 1, f: ['6>4 information', '4>6 orders'], out: 'The first schedule is posted at the commune. The clinic is off the first-cut list, and the utility now has to explain every change.' },
+        { t: 'A public schedule of cuts, checked by residents', d: 'The utility publishes who is cut and when. Residents and the clinic check it each week.', need: 26, l: { 4: 9, 6: 9, 2: 5 }, n: { light: 14, health: 8 }, push: 1, f: ['6>4 information', '4>6 orders'], out: 'The first schedule is posted at city hall. The clinic is off the first-cut list, and the utility now has to explain every change.' },
         { t: 'A private line for the clinic only', d: 'Fast. The clinic gets light and the street stays dark.', l: { 2: 2 }, n: { health: 12 }, fade: 1, f: ['2>6 money'], out: 'The fridge hums. Across the road, a mother asks why the light stops at the wall.' },
         { t: 'A quick emergency power contract', d: 'More megawatts soon. The price and the terms stay private.', l: { 2: -4, 4: -3 }, n: { light: 16 }, fade: 1, f: ['2>4 money'], out: 'The lights return for now. Nobody outside the ministry has seen the bill.' }],
       real: 'In late November 2026 the utility SNEL announced nine days of deeper cuts in Kinshasa while damaged intake grilles at the Inga II dam were repaired. Phone charging in one commune tripled from 500 to 1,500 francs.', src: [['Rio Times, 27 Nov 2026', 'https://www.riotimesonline.com/kinshasa-power-cuts-nine-days-inga-ii-2026/'], ['Radio Okapi via AllAfrica, 30 Nov 2026', 'https://fr.allafrica.com/stories/202611300389.html']] },
@@ -141,7 +141,7 @@ const MISSIONS = {
     { id: 'k5', lv: 4, need: 'work', at: 'J', who: 'Clerk Ilunga', job: 'court clerk', title: 'Three months unpaid',
       say: ['The officers at the roundabout have not been paid for three months. So they collect it from taxi drivers.', 'Get the pay slips. Everyone is angry at the officer. Nobody is asking where the salary stopped.'],
       trace: [[6, 'A taxi driver pays at every roundabout'], [4, 'The officer’s salary stops on the way down'], [2, 'The pay is counted in cash, by hand']],
-      steps: [{ get: 4, near: 'G', what: 'pay slips', t: 'Collect pay slips from officers near the commune' }, { go: 'B', t: 'Compare them at the bank tower' }, { run: 'J', t: 'Take the pay file back to the tribunal', cargo: 'Pay file', tail: 1 }],
+      steps: [{ get: 4, near: 'G', what: 'pay slips', t: 'Collect pay slips from officers near city hall' }, { go: 'B', t: 'Compare them at the bank tower' }, { run: 'J', t: 'Take the pay file back to the tribunal', cargo: 'Pay file', tail: 1 }],
       q: 'The money leaves the treasury and does not arrive. What do you put to the tribunal?',
       opts: [
         { t: 'Pay every officer directly, by phone, on a public date', d: 'No envelopes. Some commanders will object.', need: 34, l: { 4: 15, 2: 4 }, n: { work: 10, safe: 9 }, push: 2, f: ['4>6 money', '6>4 money'], out: 'The first direct pay arrives on a Friday. On Saturday two roadblocks are simply gone.' },
@@ -203,7 +203,7 @@ const MISSIONS = {
     { id: 'l5', lv: 1, need: 'water', at: 'W', who: 'Elder Hunsu', job: 'waterfront community', title: 'The view from the lagoon',
       say: ['A foreign investor wants our shoreline for a private port. The drawing has yachts on it. It does not have us.', 'Get the drawings before the signing. We only want to be asked.'],
       trace: [[6, 'Fishing families may lose the shore'], [4, 'The land office can sign alone'], [2, 'The loan is ready'], [1, 'A partner government backs the deal']],
-      steps: [{ go: 'P', t: 'Go to the partner consulate' }, { get: 4, near: 'P', what: 'site drawings', t: 'Find the public site drawings' }, { run: 'W', t: 'Bring the drawings to the waterfront', cargo: 'Drawings', tail: 1 }],
+      steps: [{ go: 'P', t: 'Go to the partner consulate' }, { get: 4, near: 'P', what: 'site drawings', t: 'Find the public site drawings' }, { run: 'W', t: 'Bring the drawings to the water station', cargo: 'Drawings', tail: 1 }],
       q: 'The investor agrees to one condition. Which one?',
       opts: [
         { t: 'No signature without a community vote and a water plan', d: 'Written into the financing, so the next partner inherits it.', need: 32, l: { 1: 14, 2: 5, 6: 4 }, n: { water: 14 }, push: 1, f: ['6>4 votes', '1>2 orders'], out: 'The vote is close. The port gets smaller, and a treatment plant appears on the drawing.' },
