@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Power Stack City</title>
-<meta name="claude:search" content="An open-world 3D browser game set in stylised districts of Kinshasa, Lagos, Nairobi and Yaoundé. You walk, drive, talk to people and take on missions that follow light, water, health and school up through six levels of power, then choose what changes. You win by raising collective wellbeing. Similar to a city driving adventure game, with no weapons.">
+<meta name="claude:search" content="An open-world 3D browser game set in the real downtowns of Kinshasa (Gombe), Lagos (Lagos Island), Nairobi (city centre) and Yaoundé (Centre ville), built from OpenStreetMap and Overture map data at true scale. You walk, drive, talk to people and take on missions that follow light, water, health and school up through six levels of power, then choose what changes. You win by raising collective wellbeing. Similar to a city driving adventure game, with no weapons.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
@@ -59,7 +59,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 #title .go{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}#title .go .btn{min-height:58px;font-size:27px;padding:0 30px}#title .go p{font-size:14px;max-width:70ch}
 #load{position:fixed;inset:0;background:var(--ink);display:grid;place-content:center;gap:14px;padding:24px;text-align:center}#load b{font:800 40px/1 var(--disp);color:var(--sun)}#load .bar{height:8px;width:min(320px,70vw);margin:auto}#load .bar i{background:var(--sun);width:8%}
 .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 26px;margin-top:12px}.keys div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(16,20,24,.2);padding:7px 0;font-size:15px}.keys b{font-weight:600}
-@media(max-width:940px){#goal{top:auto;bottom:calc(214px + var(--sab));max-width:min(440px,92vw);width:max-content}.touch #goal{bottom:auto;top:calc(14px + var(--sat));left:auto;right:calc(12px + var(--sar));transform:none;max-width:52vw;padding:8px 10px;gap:8px}.touch #goal p{font-size:14.5px}.touch #push span{display:none}.touch #well{top:calc(116px + var(--sat));width:auto;padding:8px 12px}.touch #needs,.touch #trust{display:none}.touch #well b{font-size:30px}#toast{top:calc(200px + var(--sat))}}
+@media(max-width:940px){#goal{top:auto;bottom:calc(214px + var(--sab));max-width:min(440px,92vw);width:max-content}.touch #goal{bottom:auto;top:calc(14px + var(--sat));left:auto;right:calc(12px + var(--sar));transform:none;max-width:52vw;padding:8px 10px;gap:8px}.touch #goal p{font-size:14.5px}.touch #push span{display:none}.touch #well{top:calc(116px + var(--sat));width:auto;padding:8px 12px}.touch #needs,.touch #trust{display:none}.touch #well b{font-size:30px}#toast{top:calc(200px + var(--sat))}.touch #toast{left:auto;right:calc(12px + var(--sar));transform:none;max-width:calc(100vw - 168px)}}
 @media(max-height:760px){#title{gap:10px;padding-top:calc(16px + var(--sat));padding-bottom:calc(14px + var(--sab))}#title .lead{margin-top:8px}#cities button{min-height:78px}}
 @media(max-width:1180px) and (min-width:681px){body:not(.touch) #say{bottom:calc(76px + var(--sab));width:min(430px,48vw)}body:not(.touch) #ask{bottom:calc(230px + var(--sab))}}
 @media(max-width:680px){#place h2{font-size:26px}#place p{font-size:13px}#cities,#roles{grid-template-columns:repeat(2,minmax(0,1fr))}#cities span{display:none}#cities button{min-height:52px}#roles span{display:none}#roles button{min-height:46px}.trace div{grid-template-columns:minmax(0,1fr);gap:4px}.trace .lv{justify-self:start}.sk{grid-template-columns:minmax(0,1fr)}.nl{grid-template-columns:repeat(2,minmax(0,1fr))}.nl button{grid-template-columns:52px 1fr}.nl button em{display:none}.lvls{padding-left:44px}.lvls svg{width:44px}}
@@ -69,7 +69,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 <body>
 <canvas id="view" tabindex="0" aria-label="3D city view"></canvas>
 <div id="hud" hidden>
-  <div id="place"><h2 id="pname"></h2><p id="ptime"></p><div id="push" title="Pushback: how hard the system is pushing back"></div></div>
+  <div id="place"><h2 id="pname"></h2><p id="pstreet"></p><p id="ptime"></p><div id="push" title="Pushback: how hard the system is pushing back"></div></div>
   <div id="goal"><svg id="arrow" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 25 26 15 20 5 26Z" fill="#F5C518"/></svg><p><span id="gtext"></span><small id="gsub"></small></p><span id="clock" hidden></span></div>
   <button id="well" aria-label="Open the stack"><small>Collective wellbeing</small><b id="wnum"></b><div id="needs"></div><div id="trust"></div></button>
   <div id="toast" role="status"></div><div id="say" hidden></div><div id="ask"></div>
@@ -79,13 +79,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 </div>
 <div id="title" hidden>
   <div><h1>Power Stack City</h1><p class="lead">The lights are out. Find out why, all the way up. You win when the whole city lives better, not when you get rich.</p></div>
-  <div><div id="cities"></div><div id="roles"></div><div class="go"><button class="btn" id="play">Play</button><button class="btn alt" id="how">Controls</button><p>People and events in the missions are invented. Notes marked “In the real world” are sourced. The city districts are stylised, not street maps.</p></div></div>
+  <div><div id="cities"></div><div id="roles"></div><div class="go"><button class="btn" id="play">Play</button><button class="btn alt" id="how">Controls</button><p>People and events in the missions are invented. Notes marked “In the real world” are sourced. Streets and building outlines are real map data, © OpenStreetMap contributors and Overture Maps. Most building heights and all building fronts are estimated.</p></div></div>
 </div>
 <div id="layer"></div>
 <div id="load"><b id="loadt">Power Stack City</b><div class="bar"><i id="loadb"></i></div><span id="loads">Loading the game</span></div>
 <script src="js/three.min.js"></script>
 <script src="js/data.js"></script>
 <script src="js/audio.js"></script>
+<script src="js/citymap.js"></script>
+<script src="js/materials.js"></script>
+<script src="js/render.js"></script>
 <script src="js/world.js"></script>
 <script src="js/actors.js"></script>
 <script src="js/game.js"></script>

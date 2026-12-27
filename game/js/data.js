@@ -49,48 +49,48 @@ const ROLES = [
 // C clinic, S school, K market, E substation, W water works, G city hall, J court, R radio, B bank, O company, P foreign partner, F faith house, U union hall.
 const CITIES = {
   kin: {
-    name: 'Kinshasa', country: 'DR Congo', area: 'Limete and Matonge', type: 'Fragmented or conflict-affected', side: 1, tempo: 126,
+    name: 'Kinshasa', country: 'DR Congo', area: 'Gombe', type: 'Fragmented or conflict-affected', side: 1, tempo: 126,
     tag: 'River city. The dams are huge and the streets are dark.',
-    map: ['mPmdOB', 'tCmLmG', 'tKRmJm', 'rSFpEt', 'trUWtr'], water: 'N', hill: 0,
-    soil: '#a88a63', dirt: '#b08455', grass: '#6f8a45', walls: ['#e9dfc8', '#d9b98a', '#c7d3d1', '#e6c9a2', '#b9c7a5', '#f0ead9'], tin: ['#8e9599', '#9a6b4c', '#77848c'],
-    trees: { palm: .6, round: .4, flat: 0 }, cars: { taxi: 6, bus: 4, car: 5, pickup: 2, moto: 6 }, taxi: '#F2C316', bus: ['#F2C316', '#3566b8', '#e9e4d8'], stripe: '#1c4fa0',
+    soil: '#a88a63', grass: '#6f8a45', dirty: .72, wear: 1, walls: ['#e4dac2', '#d3b588', '#c3cdca', '#dcc09a', '#b4c09f', '#ebe5d4', '#cfa684'], tin: ['#8e9599', '#8a5e43', '#77848c'], roofs: ['#8a4a33', '#6f7a80', '#7c5540', '#8d9396'],
+    glass: .4, modern: .3, pitch: .45, tanks: .7, signage: .42, poles: .6, stalls: 90, avenue: .34, leaf: '#5e7f3a', waterCol: '#4a4a36', flag: ['#2f7fd0', '#e0c22a', '#c4322b'],
+    trees: { palm: .35, round: .65, flat: 0 }, cars: { taxi: 6, bus: 4, car: 6, pickup: 2, suv: 2, moto: 5 }, taxi: '#E3B312', bus: ['#E3B312', '#3566b8', '#e2ddd2'],
     lv: [30, 28, 40, 26, 34, 42], base: { light: -12, water: -4 },
-    greet: ['Mbote!', 'Mbote na yo!', 'Bonjour!'], zones: ['Matonge', 'Limete', 'the riverfront'],
-    signs: ['Pharmacie Lisungi', 'Salon Elikya', 'Alimentation', 'Mobile Money', 'Chez Maman Nzambe', 'Cyber Café', 'Quincaillerie', 'Boulangerie', 'Couture Pagne', 'Malewa du Coin', 'Dépôt Boissons', 'Photo Studio'],
-    poi: { C: 'Limete health centre', S: 'École Lumière', K: 'Marché Matonge', E: 'Limete substation', W: 'Tap station', G: 'Maison communale', J: 'Tribunal', R: 'Radio Mboka', B: 'Bank tower', O: 'Mining company office', P: 'Partner mission', F: 'Parish church', U: 'Community hall', L: 'Limete Tower' }
+    greet: ['Mbote!', 'Mbote na yo!', 'Bonjour!'], zones: ['the western blocks', 'the centre of Gombe', 'the station side'],
+    signs: ['Pharmacie Lisungi', 'Salon Elikya', 'Alimentation', 'Mobile Money', 'Chez Maman Nzambe', 'Cyber Café', 'Quincaillerie', 'Boulangerie', 'Couture Pagne', 'Malewa du Coin', 'Dépôt Boissons', 'Photo Studio', 'Bureau de Change', 'Pièces Auto', 'Librairie', 'Coiffure Mode'],
+    poi: { C: 'Gombe health centre', S: 'École Lumière', K: 'Marché Central', E: 'Gombe substation', W: 'Tap station', G: 'Hôtel de ville', J: 'Tribunal', R: 'Radio Mboka', B: 'Bank tower', O: 'Mining company office', P: 'Partner mission', F: 'Sainte-Anne church', U: 'Community hall', L: 'Place de la Gare' }
   },
   lag: {
-    name: 'Lagos', country: 'Nigeria', area: 'Mainland and lagoon', type: 'Competitive democracy', side: 1, tempo: 112,
+    name: 'Lagos', country: 'Nigeria', area: 'Lagos Island', type: 'Competitive democracy', side: 1, tempo: 112,
     tag: 'Lagoon city. Everyone pays, and not everyone gets a receipt.',
-    map: ['rSmJmr', 'tKmFRt', 'mCUdmE', 'mdLBGm', 'tWpOPd'], water: 'S', hill: 0,
-    soil: '#a59a83', dirt: '#a07a52', grass: '#5f8a4c', walls: ['#efe6d2', '#e0b96f', '#cfd8d8', '#d98d62', '#e8dcc0', '#a9c0c7'], tin: ['#8b5a3e', '#7c8a90', '#a57453'],
-    trees: { palm: .75, round: .25, flat: 0 }, cars: { taxi: 1, bus: 9, car: 7, pickup: 2, moto: 3 }, taxi: '#F2B90F', bus: ['#F4B400'], stripe: '#15171a',
+    soil: '#9a907c', grass: '#5f8a4c', dirty: .5, wear: .9, walls: ['#e6dcc6', '#d6b06a', '#c6cfcf', '#cc8a62', '#ddd0b4', '#a2b6bc', '#d8c7a2', '#b9a98c'], tin: ['#7f523a', '#7c8a90', '#92674b'], roofs: ['#7a4a35', '#8a5b42', '#6f7a80', '#94694e', '#5f6d74'],
+    glass: .35, modern: .4, pitch: .7, tanks: .75, signage: .6, poles: .75, stalls: 170, avenue: .1, leaf: '#4f7a34', waterCol: '#2f4a46', flag: ['#1f8a4c', '#f1ece0', '#1f8a4c'],
+    trees: { palm: .6, round: .4, flat: 0 }, cars: { taxi: 1, bus: 9, car: 7, pickup: 2, suv: 2, moto: 2 }, taxi: '#E5AE0C', bus: ['#EDAE05'],
     lv: [36, 34, 42, 30, 38, 44], base: { light: -10, work: -3 },
-    greet: ['How far!', 'Well done o!', 'Good day!'], zones: ['the mainland side', 'the market side', 'the waterfront'],
-    signs: ['Mama Put Kitchen', 'POS / Mobile Money', 'Divine Barbing Salon', 'Alhaji Provisions', 'Phone Repairs', 'Aso Ebi Fashion', 'Pharmacy', 'Suya Spot', 'Vulcanizer', 'Cold Room', 'Business Centre', 'Generator Parts'],
-    poi: { C: 'Primary health centre', S: 'Community school', K: 'Mainland market', E: 'Feeder substation', W: 'Water works', G: 'City Hall', J: 'High court', R: 'Eko People Radio', B: 'Bank tower', O: 'Power company office', P: 'Partner consulate', F: 'Central mosque', U: 'Drivers’ union hall', L: 'National theatre' }
+    greet: ['How far!', 'Well done o!', 'Good day!'], zones: ['the Idumota side', 'Broad Street and Tinubu', 'the Onikan side'],
+    signs: ['Mama Put Kitchen', 'POS / Mobile Money', 'Divine Barbing Salon', 'Alhaji Provisions', 'Phone Repairs', 'Aso Ebi Fashion', 'Pharmacy', 'Suya Spot', 'Vulcanizer', 'Cold Room', 'Business Centre', 'Generator Parts', 'Lace & Ankara', 'Electronics Plaza', 'Bookshop', 'Tailoring Institute'],
+    poi: { C: 'Island health centre', S: 'Community school', K: 'Oluwole market', E: 'Feeder substation', W: 'Water station', G: 'Lagos City Hall', J: 'High court', R: 'Eko People Radio', B: 'Bank tower', O: 'Power company office', P: 'Partner consulate', F: 'Lagos Central Mosque', U: 'Drivers’ union hall', L: 'Tinubu Square' }
   },
   nai: {
-    name: 'Nairobi', country: 'Kenya', area: 'City centre and Eastlands', type: 'Competitive democracy', side: -1, tempo: 118,
+    name: 'Nairobi', country: 'Kenya', area: 'City centre', type: 'Competitive democracy', side: -1, tempo: 118,
     tag: 'Highland city. The courts can say no, and the taps still run dry.',
-    map: ['pPdOmr', 'mJLdBm', 'mGmRCt', 'tKUmSt', 'rWFEtr'], water: null, hill: 1.2,
-    soil: '#a57f5d', dirt: '#a8623d', grass: '#7a9150', walls: ['#ece6da', '#c9bda6', '#b7c4c9', '#d6a98b', '#dcd3bd', '#9fb3b0'], tin: ['#8c5136', '#7b868c', '#a0623f'],
-    trees: { palm: .1, round: .35, flat: .55 }, cars: { taxi: 2, bus: 8, car: 7, pickup: 2, moto: 5 }, taxi: '#eceae2', bus: ['#7b2cbf', '#d62839', '#1b998b', '#f46036', '#2e5eaa'], stripe: '#F5C518',
+    soil: '#a07a5a', grass: '#7a9150', dirty: .2, wear: .45, walls: ['#ddd6c8', '#bfb39c', '#aebbc0', '#c79f84', '#d2c8b0', '#97a9a6', '#cbbfae', '#e2dccd'], tin: ['#7f4b33', '#7b868c', '#8f5a3b'], roofs: ['#8a4a33', '#6f7a80', '#7c5540', '#93573d'],
+    glass: .5, modern: .62, pitch: .3, tanks: .5, signage: .5, poles: 0, stalls: 60, avenue: .5, leaf: '#5f8038', waterCol: '#4a5a3e', flag: ['#17181a', '#b5302a', '#1f7a48'],
+    trees: { palm: .14, round: .56, flat: .3 }, cars: { taxi: 2, bus: 8, car: 8, pickup: 2, suv: 3, moto: 4 }, taxi: '#dedbd0', bus: ['#6b2aa8', '#c22635', '#198474', '#d85f33', '#2b539a'],
     lv: [38, 34, 44, 36, 42, 46], base: { water: -14, safe: -2 },
-    greet: ['Sasa!', 'Habari!', 'Niaje!'], zones: ['Eastlands', 'the river side', 'the city centre'],
-    signs: ['Mama Mboga Fresh', 'Mobile Money Agent', 'Kinyozi Executive', 'Duka la Jirani', 'Chapo Ndengu Hotel', 'Cyber & Printing', 'Chemist', 'Nyama Choma', 'Boda Spares', 'Mitumba Corner', 'Salon Neema', 'Hardware'],
-    poi: { C: 'County health centre', S: 'Eastlands primary', K: 'Open-air market', E: 'Substation', W: 'Water kiosk and tank', G: 'City Hall', J: 'Law courts', R: 'Mtaa FM', B: 'Bank tower', O: 'Infrastructure company', P: 'Partner embassy', F: 'All People’s church', U: 'Social hall', L: 'Conference tower' }
+    greet: ['Sasa!', 'Habari!', 'Niaje!'], zones: ['the Uhuru Highway side', 'the centre', 'the River Road side'],
+    signs: ['Mama Mboga Fresh', 'Mobile Money Agent', 'Kinyozi Executive', 'Duka la Jirani', 'Chapo Ndengu Hotel', 'Cyber & Printing', 'Chemist', 'Nyama Choma', 'Boda Spares', 'Mitumba Corner', 'Salon Neema', 'Hardware', 'Electronics Arcade', 'Bookshop', 'Coffee House', 'Tailoring'],
+    poi: { C: 'City health centre', S: 'City primary school', K: 'City Market', E: 'Substation', W: 'Water kiosk', G: 'City Hall', J: 'Supreme Court', R: 'Mtaa FM', B: 'Bank tower', O: 'Infrastructure company', P: 'Partner embassy', F: 'Holy Family Basilica', U: 'Social hall', L: 'KICC tower' }
   },
   yao: {
-    name: 'Yaoundé', country: 'Cameroon', area: 'Seven hills', type: 'Long-ruling personal regime', side: 1, tempo: 138,
+    name: 'Yaoundé', country: 'Cameroon', area: 'Centre ville', type: 'Long-ruling personal regime', side: 1, tempo: 138,
     tag: 'Hill city. The water is made, and then the pipes lose it.',
-    map: ['rGPmFr', 'mJmLBm', 'tSpmOm', 'tKRmCr', 'rEUWtr'], water: null, hill: 5.5,
-    soil: '#a9693f', dirt: '#b0562c', grass: '#4f7f3c', walls: ['#efe3cc', '#dcc08d', '#e3cfc0', '#c8d2bf', '#d8a679', '#f3eee0'], tin: ['#8f4f34', '#87939a', '#a3603d'],
-    trees: { palm: .4, round: .6, flat: 0 }, cars: { taxi: 11, bus: 2, car: 5, pickup: 3, moto: 5 }, taxi: '#F2C316', bus: ['#e8e4d9', '#3b7d4f'], stripe: '#b5302a',
+    soil: '#a4643c', grass: '#4f7f3c', dirty: .62, wear: .8, walls: ['#e6dac3', '#d2b684', '#d8c4b4', '#bcc6b3', '#ca9a70', '#ebe5d6', '#d9d0bd'], tin: ['#85492f', '#87939a', '#955a37'], roofs: ['#8a4a33', '#7c8a90', '#93573d', '#a0a5a4', '#6f4a3a'],
+    glass: .35, modern: .4, pitch: .55, tanks: .45, signage: .45, poles: .5, stalls: 80, avenue: .2, leaf: '#4a7a30', waterCol: '#4a4a30', flag: ['#1f7a48', '#c4322b', '#e0c22a'],
+    trees: { palm: .3, round: .7, flat: 0 }, cars: { taxi: 11, bus: 2, car: 5, pickup: 2, suv: 2, moto: 5 }, taxi: '#E3B312', bus: ['#e2ddd2', '#3b7d4f'],
     lv: [30, 32, 38, 26, 30, 42], base: { water: -14, light: -4, voice: -3 },
-    greet: ['Mbolo!', 'Bonjour!', 'On est ensemble!'], zones: ['Mfoundi side', 'the valley', 'the upper hills'],
-    signs: ['Pharmacie du Lac', 'Call Box', 'Tourne-dos Chez Tantine', 'Mobile Money', 'Coiffure Moderne', 'Quincaillerie', 'Boulangerie', 'Poisson Braisé', 'Pressing', 'Librairie', 'Cave du Quartier', 'Atelier Couture'],
-    poi: { C: 'District hospital', S: 'Lycée du quartier', K: 'Marché Mfoundi', E: 'Transformer station', W: 'Water reservoir', G: 'Hôtel de ville', J: 'Palais de justice', R: 'Radio Sept Collines', B: 'Bank tower', O: 'Timber company office', P: 'Partner mission', F: 'Cathedral', U: 'Maison du quartier', L: 'Reunification Monument' }
+    greet: ['Mbolo!', 'Bonjour!', 'On est ensemble!'], zones: ['the lake side', 'the ministries', 'the Mfoundi side'],
+    signs: ['Pharmacie du Lac', 'Call Box', 'Tourne-dos Chez Tantine', 'Mobile Money', 'Coiffure Moderne', 'Quincaillerie', 'Boulangerie', 'Poisson Braisé', 'Pressing', 'Librairie', 'Cave du Quartier', 'Atelier Couture', 'Photocopie', 'Pièces Détachées', 'Prêt-à-porter', 'Snack Bar'],
+    poi: { C: 'District health centre', S: 'Lycée du quartier', K: 'Marché Central', E: 'Transformer station', W: 'Water point', G: 'Town hall', J: 'Palais de justice', R: 'Radio Sept Collines', B: 'Bank tower', O: 'Timber company office', P: 'Partner mission', F: 'Cathédrale Notre-Dame', U: 'Maison du quartier', L: 'Poste Centrale' }
   }
 };
 
@@ -111,7 +111,7 @@ const MISSIONS = {
     { id: 'k2', lv: 6, need: 'safe', at: 'K', who: 'Maman Béa', job: 'market association', title: 'The women’s memorandum',
       say: ['When the lamps die, the walk home from the market is not safe.', 'One complaint is noise. Three hundred names is a file. Help me collect them and we will hand it in properly, with a stamp.'],
       trace: [[6, 'Women close their stalls at sunset'], [4, 'The commune says it has no complaint on file'], [2, 'The utility counts the street as low priority']],
-      steps: [{ get: 5, near: 'K', what: 'pages of names', t: 'Collect signatures around the market' }, { go: 'G', t: 'Take the memorandum to the Maison communale' }, { talk: 'G', who: 'The commune secretary', say: ['A stamped memorandum? Then I must pass it on, and I must answer it.', 'Who should follow up with you?'], t: 'Hand in the memorandum' }],
+      steps: [{ get: 5, near: 'K', what: 'pages of names', t: 'Collect signatures around the market' }, { go: 'G', t: 'Take the memorandum to the Hôtel de ville' }, { talk: 'G', who: 'The city hall secretary', say: ['A stamped memorandum? Then I must pass it on, and I must answer it.', 'Who should follow up with you?'], t: 'Hand in the memorandum' }],
       q: 'Who should follow up?',
       opts: [
         { t: 'A standing committee chosen by the traders', d: 'Slow to set up. It will still exist next year.', need: 24, l: { 6: 14, 4: 4 }, n: { safe: 14, voice: 6 }, f: ['6>4 votes', '4>6 information'], out: 'The committee meets every first Monday. The secretary now knows their names, and they know the secretary’s.' },
@@ -259,13 +259,13 @@ const MISSIONS = {
       q: 'The count is on air. What should the water company do first?',
       opts: [
         { t: 'Publish the ration map and license every tanker', d: 'Same days for rich and poor streets, fixed tanker prices.', need: 32, l: { 2: 14, 4: 5, 6: 3 }, n: { water: 16 }, push: 2, f: ['2>6 information', '4>2 orders'], out: 'The map has some surprises on it. The surprises are corrected within the week.' },
-        { t: 'Send free tankers to Eastlands', d: 'Water today.', l: { 2: 1 }, n: { water: 13 }, fade: 1, f: ['2>6 money'], out: 'Everyone fills up. The tanker owners send the county the bill.' },
+        { t: 'Send free tankers to one estate', d: 'Water today.', l: { 2: 1 }, n: { water: 13 }, fade: 1, f: ['2>6 money'], out: 'Everyone fills up. The tanker owners send the county the bill.' },
         { t: 'Drill a borehole for the social hall', d: 'One good source, one lucky street.', l: { 6: 3 }, n: { water: 7 }, f: ['6>6 money'], out: 'The hall has water. The queue comes from four streets away.' }],
       real: 'Ndakaini Dam supplies about 84% of Nairobi’s water. In December 2026 it was reported to be 47% full, with residents getting rationed water at least twice a week.', src: [['Daily Nation, Dec 2026', 'https://nation.africa/kenya/counties/nairobi/nairobi-stares-at-water-crisis-as-ndakaini-dam-levels-fall-11250566']] },
     { id: 'n5', lv: 5, need: 'safe', at: 'F', who: 'Pastor Mumo', job: 'election observer', title: 'Count every form',
       say: ['The ward vote was yesterday. People are nervous, and rumours are faster than results.', 'Every station pins its result form to the door. Photograph them all. A calm number can stop a fight.'],
       trace: [[6, 'Shopkeepers board up their windows'], [5, 'Both sides claim to have won'], [4, 'The official total is late'], [3, 'Observers ask to see the forms']],
-      steps: [{ get: 6, near: 'S', what: 'result forms', t: 'Photograph the result forms around the school' }, { run: 'J', t: 'Bring the count to the law courts', cargo: 'Forms', tail: 1 }],
+      steps: [{ get: 6, near: 'S', what: 'result forms', t: 'Photograph the result forms around the school' }, { run: 'J', t: 'Bring the count to the court', cargo: 'Forms', tail: 1 }],
       q: 'Your count and the official count differ in one station. What do you do?',
       opts: [
         { t: 'File the forms and ask for a recount there', d: 'Let the court decide with everyone watching.', need: 30, l: { 5: 14, 4: 4, 3: 4 }, n: { safe: 14, voice: 4 }, push: 1, f: ['5>4 information', '4>6 orders'], out: 'The recount moves forty votes and changes nothing, except that both sides accept it.' },
@@ -287,7 +287,7 @@ const MISSIONS = {
     { id: 'y1', lv: 2, need: 'water', at: 'W', who: 'Engineer Atangana', job: 'water engineer', title: 'Water made, water lost',
       say: ['The river plant makes enough water for the whole city. Then half of it disappears in the pipes.', 'The banks lend for big stations. Nobody cuts a ribbon on a leak. Come and see one.'],
       trace: [[6, 'Taps run at three in the morning'], [4, 'New plants win headlines, repairs do not'], [2, 'Loans are written for large works']],
-      steps: [{ get: 5, near: 'W', what: 'leak reports', t: 'Map the leaks around the reservoir' }, { fix: 'W', t: 'Close the broken main' }, { run: 'B', t: 'Take the leak map to the bank tower', cargo: 'Leak map' }],
+      steps: [{ get: 5, near: 'W', what: 'leak reports', t: 'Map the leaks around the water point' }, { fix: 'W', t: 'Close the broken main' }, { run: 'B', t: 'Take the leak map to the bank tower', cargo: 'Leak map' }],
       q: 'The lenders are listening. What should the next loan pay for?',
       opts: [
         { t: 'Pipes and leaks first, paid out by litres delivered', d: 'No litres at the tap, no next payment.', need: 28, l: { 2: 14, 4: 5 }, n: { water: 17 }, push: 1, f: ['2>4 money', '4>6 orders', '6>2 information'], out: 'It is the least photographed project in the city. The tap on the hill runs at noon.' },
