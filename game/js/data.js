@@ -66,6 +66,7 @@ const CITIES = {
     trees: { palm: .35, round: .65, flat: 0 }, cars: { taxi: 6, bus: 4, car: 6, pickup: 2, suv: 2, moto: 5 }, taxi: '#E3B312', bus: ['#E3B312', '#3566b8', '#e2ddd2'],
     lv: [30, 28, 40, 26, 34, 42], base: { light: -12, water: -4 },
     greet: ['Mbote!', 'Mbote na yo!', 'Bonjour!'], zones: ['the western blocks', 'the centre of Gombe', 'the station side'],
+    screens: [['Votre rue,|votre budget', 'Demandez les comptes de la commune'], ['Qui décide quand|ça coupe ?', 'Suivez la ligne, du fil au contrat'], ['Vérifiez avant|de partager', 'Une rumeur court plus vite que la pluie'], ['La réunion|est ouverte', 'Jeudi, 17 h, à la mairie']],
     signs: ['Pharmacie Lisungi', 'Salon Elikya', 'Alimentation', 'Mobile Money', 'Chez Maman Nzambe', 'Cyber Café', 'Quincaillerie', 'Boulangerie', 'Couture Pagne', 'Malewa du Coin', 'Dépôt Boissons', 'Photo Studio', 'Bureau de Change', 'Pièces Auto', 'Librairie', 'Coiffure Mode'],
     poi: { C: 'Gombe health centre', S: 'École Lumière', K: 'Marché Central', E: 'Gombe substation', W: 'Tap station', G: 'Hôtel de ville', J: 'Tribunal', R: 'Radio Mboka', B: 'Bank tower', O: 'Mining company office', P: 'Partner mission', F: 'Sainte-Anne church', U: 'Community hall', L: 'Place de la Gare' }
   },
@@ -77,6 +78,7 @@ const CITIES = {
     trees: { palm: .6, round: .4, flat: 0 }, cars: { taxi: 1, bus: 9, car: 7, pickup: 2, suv: 2, moto: 2 }, taxi: '#E5AE0C', bus: ['#EDAE05'],
     lv: [36, 34, 42, 30, 38, 44], base: { light: -10, work: -3 },
     greet: ['How far!', 'Well done o!', 'Good day!'], zones: ['the Idumota side', 'Broad Street and Tinubu', 'the Onikan side'],
+    screens: [['Your street,|your budget', 'Ask to see the ward accounts'], ['Who decides when|the light goes?', 'Follow the line, from wire to contract'], ['Check it before|you share it', 'Rumour travels faster than rain'], ['The meeting|is open', 'Thursday, 5 pm, City Hall']],
     signs: ['Mama Put Kitchen', 'POS / Mobile Money', 'Divine Barbing Salon', 'Alhaji Provisions', 'Phone Repairs', 'Aso Ebi Fashion', 'Pharmacy', 'Suya Spot', 'Vulcanizer', 'Cold Room', 'Business Centre', 'Generator Parts', 'Lace & Ankara', 'Electronics Plaza', 'Bookshop', 'Tailoring Institute'],
     poi: { C: 'Island health centre', S: 'Community school', K: 'Oluwole market', E: 'Feeder substation', W: 'Water station', G: 'Lagos City Hall', J: 'High court', R: 'Eko People Radio', B: 'Bank tower', O: 'Power company office', P: 'Partner consulate', F: 'Lagos Central Mosque', U: 'Drivers’ union hall', L: 'Tinubu Square' }
   },
@@ -88,6 +90,7 @@ const CITIES = {
     trees: { palm: .14, round: .56, flat: .3 }, cars: { taxi: 2, bus: 8, car: 8, pickup: 2, suv: 3, moto: 4 }, taxi: '#dedbd0', bus: ['#6b2aa8', '#c22635', '#198474', '#d85f33', '#2b539a'],
     lv: [38, 34, 44, 36, 42, 46], base: { water: -14, safe: -2 },
     greet: ['Sasa!', 'Habari!', 'Niaje!'], zones: ['the Uhuru Highway side', 'the centre', 'the River Road side'],
+    screens: [['Your ward,|your budget', 'Ask to see the county accounts'], ['Who decides when|the light goes?', 'Follow the line, from wire to contract'], ['Check it before|you share it', 'Rumour travels faster than rain'], ['The meeting|is open', 'Thursday, 5 pm, City Hall']],
     signs: ['Mama Mboga Fresh', 'Mobile Money Agent', 'Kinyozi Executive', 'Duka la Jirani', 'Chapo Ndengu Hotel', 'Cyber & Printing', 'Chemist', 'Nyama Choma', 'Boda Spares', 'Mitumba Corner', 'Salon Neema', 'Hardware', 'Electronics Arcade', 'Bookshop', 'Coffee House', 'Tailoring'],
     poi: { C: 'City health centre', S: 'City primary school', K: 'City Market', E: 'Substation', W: 'Water kiosk', G: 'City Hall', J: 'Supreme Court', R: 'Mtaa FM', B: 'Bank tower', O: 'Infrastructure company', P: 'Partner embassy', F: 'Holy Family Basilica', U: 'Social hall', L: 'KICC tower' }
   },
@@ -99,6 +102,7 @@ const CITIES = {
     trees: { palm: .3, round: .7, flat: 0 }, cars: { taxi: 11, bus: 2, car: 5, pickup: 2, suv: 2, moto: 5 }, taxi: '#E3B312', bus: ['#e2ddd2', '#3b7d4f'],
     lv: [30, 32, 38, 26, 30, 42], base: { water: -14, light: -4, voice: -3 },
     greet: ['Mbolo!', 'Bonjour!', 'On est ensemble!'], zones: ['the lake side', 'the ministries', 'the Mfoundi side'],
+    screens: [['Votre quartier,|votre budget', 'Demandez les comptes de la mairie'], ['Qui décide quand|ça coupe ?', 'Suivez la ligne, du fil au contrat'], ['Vérifiez avant|de partager', 'Une rumeur court plus vite que la pluie'], ['La réunion|est ouverte', 'Jeudi, 17 h, à la mairie']],
     signs: ['Pharmacie du Lac', 'Call Box', 'Tourne-dos Chez Tantine', 'Mobile Money', 'Coiffure Moderne', 'Quincaillerie', 'Boulangerie', 'Poisson Braisé', 'Pressing', 'Librairie', 'Cave du Quartier', 'Atelier Couture', 'Photocopie', 'Pièces Détachées', 'Prêt-à-porter', 'Snack Bar'],
     poi: { C: 'District health centre', S: 'Lycée du quartier', K: 'Marché Central', E: 'Transformer station', W: 'Water point', G: 'Town hall', J: 'Palais de justice', R: 'Radio Sept Collines', B: 'Bank tower', O: 'Timber company office', P: 'Partner mission', F: 'Cathédrale Notre-Dame', U: 'Maison du quartier', L: 'Poste Centrale' }
   }
@@ -378,4 +382,5 @@ const VOICES = {
   safe: ['I close early. The walk home is dark.', 'The roundabout is quieter these days.', 'I walked home from choir at ten and thought about nothing.'],
   voice: ['You can say it, but who writes it down?', 'They read our letter on the radio.', 'I asked a question at City Hall and somebody answered it.']
 };
-const HELP = [['W A S D or arrows', 'Walk or drive'], ['Shift', 'Run'], ['Mouse drag', 'Look around'], ['E', 'Talk, pick up, use'], ['F', 'Get in or out of a vehicle'], ['V', 'Bring your vehicle to you'], ['Space', 'Handbrake'], ['Tab', 'Open the stack'], ['M', 'City map'], ['H', 'Horn'], ['N', 'Sound on or off'], ['Esc', 'Pause']];
+const WEATHERS = [['auto', 'Automatic'], ['clear', 'Clear'], ['cloudy', 'Cloudy'], ['mist', 'Mist'], ['rain', 'Rain'], ['storm', 'Storm'], ['dust', 'Dust']];
+const HELP = [['W A S D or arrows', 'Walk or drive'], ['Shift', 'Run'], ['Mouse drag', 'Look around'], ['E', 'Talk, pick up, use'], ['F', 'Get in or out of a vehicle'], ['V', 'Bring your vehicle to you'], ['Space', 'Handbrake'], ['Tab', 'Open the stack'], ['M', 'City map'], ['H', 'Horn'], ['R', 'Change the weather'], ['N', 'Sound on or off'], ['Esc', 'Pause']];

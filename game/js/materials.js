@@ -122,7 +122,7 @@ vec3 facade(vec3 base){
  if(!gl_FrontFacing||v>H-.05||st==8||len<1.7)return c*.92;
  float pwr=pw(vB.z)*uNight;bool shop=vB.w>.5&&(st==0||st==2||st==3)&&H>3.4;float gH=shop?3.7:st==1?4.2:0.;if(H<5.4&&shop)gH=H;
  if(v<gH){ // ground floor
-  if(st==1){float bw=len/max(1.,floor(len/2.2+.5));vec2 p=vec2(mod(u,bw)-bw*.5,v-2.);float g=bx(p,vec2(bw*.5-.05,1.95),a);fR=mix(.5,.06,g);fM=.5*g;fE=g*vec3(1.,.8,.55)*pwr*.55;return mix(vec3(.3),vec3(.07,.09,.1),g);}
+  if(st==1){float bw=len/max(1.,floor(len/2.2+.5));vec2 p=vec2(mod(u,bw)-bw*.5,v-2.);float g=bx(p,vec2(bw*.5-.05,1.95),a);fR=mix(.5,.06,g);fM=.5*g;float lb=len/max(1.,floor(len/8.8+.5)),li=floor(u/lb);vec3 rl=room(vec3(mod(u,lb)-lb*.5,v,0.),vec3(-dot(V,T),-V.y,vnn),vec3(-lb*.5,.03,0.),vec3(lb*.5,4.05,6.5),3.+floor(h21(vec2(li+2.,sd*19.))*2.99),vec3(.62,.58,.5),clamp(log2(dist*.06),0.,6.),true);fG=g*.8;fE=g*rl*vec3(1.,.86,.68)*pwr*.8;return mix(vec3(.3),vec3(.03,.045,.05)+rl*.10*(1.-uNight),g);}
   float bw=len/max(1.,floor(len/4.1+.5)),id=floor(u/bw);vec2 p=vec2(mod(u,bw)-bw*.5,v);float k=fract((id+3.)*.7548777+sd*13.),k2=fract(id*.5698403+sd*17.+.37);vec3 paint=hue(k2);
   if(st==3||k<.5)c=mix(c,mix(c,paint*1.25,.6),step(v,3.3)*step(k2,.62));
   vec2 hs=vec2(min(bw*.5-.32,1.7),1.32),o=vec2(0.,1.36);if(k>.86){hs=vec2(.52,1.08);o.y=1.1;}float op=bx(p-o,hs,a);vec2 q=p-o-par*(k<.42?.16:.5);float ins=bx(q,hs,a);

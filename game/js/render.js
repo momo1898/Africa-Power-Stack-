@@ -52,7 +52,7 @@ c=aces(c/.6);float g=dot(c,vec3(.3,.59,.11));c=mix(vec3(g),c,1.24);c=mix(c,c*vec
     }
     a = U(this.mDown); a.t.value = this.main.texture; a.px.value.set(1 / w, 1 / h); a.th.value = lerp(1.7, .8, night); this.pass(this.mDown, this.b[0]);
     const blur = (x, y, s) => { const q = U(this.mBlur); for (let i = 0; i < 2; i++) { q.t.value = this.b[x].texture; q.dir.value.set(s / w, 0); this.pass(this.mBlur, this.b[y]); q.t.value = this.b[y].texture; q.dir.value.set(0, s / h); this.pass(this.mBlur, this.b[x]); } }; blur(0, 1, 4); a.t.value = this.b[0].texture; a.px.value.set(4 / w, 4 / h); a.th.value = 0; this.pass(this.mDown, this.b[2]); blur(2, 3, 16);
-    a = U(this.mOut); a.b1.value = this.b[0].texture; a.b2.value = this.b[2].texture; a.vol.value = this.vol[0].texture; a.air.value = this.air && sky ? 1 : 0; a.vpx.value.set(1 / this.vol[0].width, 1 / this.vol[0].height); a.near.value = cam.near; a.far.value = cam.far; a.px.value.set(2 / w, 2 / h); a.ex.value = this.exposure; a.n.value = night; a.T.value = T % 10; this.pass(this.mOut, null); R.shadowMap.autoUpdate = true;
+    a = U(this.mOut); a.b1.value = this.b[0].texture; a.b2.value = this.b[2].texture; a.vol.value = this.vol[0].texture; a.air.value = this.air && sky ? 1 : 0; a.vpx.value.set(1 / this.vol[0].width, 1 / this.vol[0].height); a.near.value = cam.near; a.far.value = cam.far; a.px.value.set(2 / w, 2 / h); a.ex.value = this.exposure * (1 + .38 * night); a.n.value = night; a.T.value = T % 10; this.pass(this.mOut, null); R.shadowMap.autoUpdate = true;
   }
 }
 Film.tan = new THREE.Color(1, .8, .55);

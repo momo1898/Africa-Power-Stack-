@@ -79,7 +79,7 @@ c=part==1||part==6?dye(c1,vI2.rgb*0.+vI7a,vI7b,pat,cl):part==7&&uHas<.5?dye(c1,v
 float sh=f.b*2.;float den=fab>.5&&fab<1.5?1.:.35;c*=mix(1.,sh,den);
 vec3 wv=texture(uWeave,vec3(cl/(fab>1.5&&fab<2.5?.05:.034),fab)).rgb;c*=mix(1.,.62+.62*wv.b,.55*near+.12);if(fab>.5&&fab<1.5)c=mix(c,vec3(dot(c,vec3(.33)))*1.7,.16*wv.b*near);
 vec3 fo=texture2D(uFoldM,cl/vec2(.62,.9)).rgb*2.-1.;vec2 nn=(f.rg*2.-1.00392)*vec2(1.,1.)*1.15;pN=vec3((wv.rg*2.-1.)*.55*near,1.);pUv=cl;pFoldO=vec3(nn,1.);float flat_=1.-min(1.,length(nn)*4.);pFoldG=vec3(fo.xy*(part==6?.38:part==9?.0:fab>2.5?.22:.52)*flat_,1.);
-pR=fab<.5?.84:fab<1.5?.88:fab<2.5?.9:.78;pSh=1.;pShC=mix(c,vec3(dot(c,vec3(.33))),.4)*(fab>2.5?.55:.34)+.012;}
+c=max(vec3(0.),mix(vec3(dot(c,vec3(.3,.55,.15))),c,1.14))*mix(.74,.9,dot(c,vec3(.33)));pR=fab<.5?.84:fab<1.5?.88:fab<2.5?.9:.78;pSh=1.;pShC=mix(c,vec3(dot(c,vec3(.33))),.3)*(fab>2.5?.5:.24)+.006;}
 if(uWet>.01&&part!=5&&part!=14){float w=uWet*(part==0?.5:1.);c*=mix(1.,.62,w*pSh+w*.15);pR=mix(pR,part==0?.22:.42,w*.8);pSh*=1.-.7*w;}
 diffuseColor.rgb=c;}
 `;
