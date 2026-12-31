@@ -1,4 +1,4 @@
-// Makes the lower-detail versions of the people and packs everything into data/people.bin and data/people.json.
+// Makes the lower-detail versions of the people and packs everything into data/people/mesh.json (base64) and data/people/people.json.
 //   node tools/simplify_people.mjs <work folder> <game data folder> <folder of the meshoptimizer package>
 import fs from 'fs'; import path from 'path';
 const [,, SRC, OUT, MO] = process.argv, { MeshoptSimplifier: S } = await import(path.resolve(MO, 'meshopt_simplifier.module.js')), { MeshoptEncoder: E } = await import(path.resolve(MO, 'meshopt_encoder.module.js')); await S.ready; S.useExperimentalFeatures = true; await E.ready;
@@ -16,4 +16,4 @@ for (const m of meta) {
   m.a = {}; for (const [k, T, w] of LAY) { if (!A[k]) continue; const b = new T(nv * w); for (let i = 0; i < m.n; i++) if (map[i] >= 0) for (let q = 0; q < w; q++) b[map[i] * w + q] = A[k][i * w + q]; m.a[k] = push(b); }
   m.l = all.map(l => { const q = new (nv > 65535 ? Uint32Array : Uint16Array)(l.length); for (let i = 0; i < l.length; i++) q[i] = map[l[i]]; return [push(q), q.length]; }); m.n = nv; delete m.t; delete m.lods; console.log(m.id, nv, m.l.map(l => l[1] / 3).join(' '));
 }
-fs.writeFileSync(path.join(OUT, 'people.bin'), Buffer.concat(chunks)); fs.writeFileSync(path.join(OUT, 'people.json'), JSON.stringify(meta)); console.log((off / 1e6).toFixed(2) + ' MB');
+fs.writeFileSync(path.join(OUT, 'mesh.json'), JSON.stringify(Buffer.concat(chunks).toString('base64'))); fs.writeFileSync(path.join(OUT, 'people.json'), JSON.stringify(meta)); console.log((off / 1e6).toFixed(2) + ' MB');
