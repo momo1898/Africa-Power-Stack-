@@ -25,7 +25,7 @@ const G = {
 function canvasTex(w, h, draw, repeat = true, srgb = true) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; if (srgb) t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; }
 
 // Values every surface shares: the lamp map, the ground height, and which feeders have power.
-const WU = { uLamp: { value: null }, uDem: { value: null }, uFar: { value: 1500 }, uDn: { value: 151 }, uSpan: { value: 2040 }, uPower: { value: new THREE.Vector4(1, 1, 1, 1) }, uNight: { value: 0 }, uTime: { value: 0 }, uSoil: { value: new THREE.Color('#a88a63') } };
+const WU = { uLamp: { value: null }, uDem: { value: null }, uFar: { value: 1500 }, uDn: { value: 151 }, uSpan: { value: 2040 }, uPower: { value: new THREE.Vector4(1, 1, 1, 1) }, uNight: { value: 0 }, uTime: { value: 0 }, uWet: { value: 0 }, uSoil: { value: new THREE.Color('#a88a63') } };
 const NOISE = `
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}

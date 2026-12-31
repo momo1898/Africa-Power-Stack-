@@ -1,53 +1,5 @@
-// People, vehicles and traffic.
+// Vehicles, traffic and the people who walk about.
 'use strict';
-
-const waxTex = () => canvasTex(128, 128, g => { g.fillStyle = '#fff'; g.fillRect(0, 0, 128, 128); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const x = i * 32 + 16, y = j * 32 + 16; g.fillStyle = (i + j) % 2 ? '#8f8f8f' : '#d9d9d9'; g.beginPath(); g.arc(x, y, 11, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); g.fillStyle = '#6f6f6f'; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); } });
-const SKIN = ['#3b2416', '#4a2d1b', '#5a3721', '#6b4429', '#2f1c12', '#7a5033'];
-const CLOTH = ['#c23b2e', '#2f6ea5', '#f0b62c', '#2f9a62', '#c23a78', '#f1ece0', '#e86a2a', '#3b3f5c', '#7a4a8c', '#1f7a7a', '#d9d3c4', '#8a2f3c'];
-const TROUSER = ['#22314a', '#2d2a28', '#5a5146', '#3b4a3a', '#6b5a48', '#1d2226'];
-
-class Crowd {
-  constructor(scene, n) {
-    this.n = n; const mat = worldMat(new THREE.MeshStandardMaterial({ color: '#fff', roughness: .88 }), { key: 'cloth', color: 'diffuseColor.rgb*=.86+.24*vn(vWp.xy*31.+vWp.zx*23.);' }), skin = worldMat(new THREE.MeshStandardMaterial({ color: '#fff', roughness: .52 }), { key: 'skin' }), wax = worldMat(new THREE.MeshStandardMaterial({ map: waxTex(), roughness: .8 }), { key: 'wax' });
-    const merge = l => { const p = [], q = [], u = []; for (const g0 of l) { const g = g0.index ? g0.toNonIndexed() : g0; p.push(...g.attributes.position.array); q.push(...g.attributes.normal.array); u.push(...g.attributes.uv.array); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(q, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); return g; };
-    // limb: rings of [height, half width, half depth, forward shift]
-    const limb = (rs, seg = 12) => { const P = [], U = [], I = []; rs.forEach(([y, a, b = a, f = 0], j) => { for (let i = 0; i <= seg; i++) { const t = i / seg * Math.PI * 2; P.push(Math.cos(t) * a, y, Math.sin(t) * b + f); U.push(i / seg * 2, j / rs.length * 1.6); if (i < seg && j < rs.length - 1) { const k = j * (seg + 1) + i; I.push(k, k + 1, k + seg + 1, k + 1, k + seg + 2, k + seg + 1); } } }); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(rs[0][0] > rs[1][0] ? I : I.flatMap((v, i) => i % 3 ? [] : [I[i], I[i + 2], I[i + 1]])); g.computeVertexNormals(); const N = g.attributes.normal; for (let j = 0; j < rs.length; j++) { const a = j * (seg + 1), b = a + seg, x = N.getX(a) + N.getX(b), y = N.getY(a) + N.getY(b), z = N.getZ(a) + N.getZ(b), l = Math.hypot(x, y, z) || 1; N.setXYZ(a, x / l, y / l, z / l); N.setXYZ(b, x / l, y / l, z / l); } return g; };
-    const ball = (r, x, y, z, sx = 1, sy = 1, sz = 1, d = 12) => { const g = new THREE.SphereGeometry(r, d, d - 3); g.scale(sx, sy, sz); g.translate(x, y, z); return g; }, bx = (w, h, d, x, y, z) => { const g = new THREE.BoxGeometry(w, h, d); g.translate(x, y, z); return g; }, cyl = (a, b, h, y, s = 14) => { const g = new THREE.CylinderGeometry(a, b, h, s, 1); g.translate(0, y, 0); return g; };
-    const torso = merge([limb([[-.13, .18, .118], [-.125, .197, .128], [-.02, .188, .128], [.12, .16, .114], [.26, .178, .122], [.38, .196, .124], [.45, .2, .108], [.495, .15, .085], [.525, .075, .064]], 16), ball(.06, -.19, .435, 0, 1, 1, 1), ball(.06, .19, .435, 0, 1, 1, 1)]);
-    const head = (() => { const g = new THREE.SphereGeometry(.112, 20, 16), P = g.attributes.position; for (let i = 0; i < P.count; i++) { let x = P.getX(i), y = P.getY(i), z = P.getZ(i); const low = clamp(-y / .112, 0, 1), face = clamp(z / .112, 0, 1); x *= .87 - .2 * low * low; y *= 1.2; z *= 1.02 - .1 * low * (1 - face); if (face > .6 && Math.abs(x) < .02 && y < .022 && y > -.05) z += .017 * (1 - Math.abs(x) / .02) * (y < 0 ? 1.1 : .6); if (face > .5 && Math.abs(y - .024) < .016 && Math.abs(Math.abs(x) - .036) < .022) z -= .006; P.setXYZ(i, x, y + .135, z); } g.computeVertexNormals(); return g; })();
-    const parts = { torso: [torso, mat, 1], print: [torso.clone(), wax, 1], thigh: [limb([[.03, .088, .092], [-.06, .092, .098], [-.24, .076, .08], [-.4, .058, .06], [-.45, .054, .058]]), mat, 2], shin: [limb([[.02, .054, .058], [-.1, .058, .066, -.008], [-.26, .046, .05], [-.4, .042, .046], [-.42, .05, .052]]), mat, 2], shoe: [merge([limb([[-.36, .036, .04, 0], [-.4, .045, .075, .02], [-.44, .05, .125, .055], [-.462, .05, .13, .057], [-.465, .01, .02, .05]]), bx(.098, .018, .255, 0, -.462, .055)]), mat, 2],
-      arm: [limb([[.035, .02], [.02, .042], [-.04, .054], [-.16, .05], [-.27, .041], [-.3, .038]]), mat, 2], fore: [merge([limb([[.02, .038], [-.06, .04], [-.18, .03, .026], [-.235, .025, .02]]), limb([[-.225, .024, .02], [-.27, .036, .02, .004], [-.33, .032, .017, .01], [-.37, .012, .01, .014]], 8), ball(.013, .026, -.27, .016, .8, 2, 1, 6)]), skin, 2],
-      head: [merge([head, limb([[.09, .05, .054, -.005], [.02, .052, .056, -.01], [-.03, .064, .066, -.008]]), ball(.02, -.098, .14, -.004, .5, 1.35, 1, 8), ball(.02, .098, .14, -.004, .5, 1.35, 1, 8)]), skin, 1], eyes: [merge([ball(.0125, -.036, .158, .098, 1.15, .75, .6, 8), ball(.0125, .036, .158, .098, 1.15, .75, .6, 8)]), skin, 1],
-      hair: [merge([(() => { const g = new THREE.SphereGeometry(.119, 18, 10, 0, 6.283, 0, 1.62); g.scale(.9, 1.17, 1.04); g.rotateX(-.42); g.translate(0, .15, -.008); return g; })(), bx(.034, .007, .012, -.036, .181, .1), bx(.034, .007, .012, .036, .181, .1), ball(.0068, -.036, .158, .1045, 1, 1, .7, 6), ball(.0068, .036, .158, .1045, 1, 1, .7, 6), bx(.04, .006, .008, 0, .088, .102)]), mat, 1],
-      wrap: [merge([ball(.128, 0, .222, -.028, 1.02, .72, 1.12, 14), ball(.07, .05, .305, -.075, 1.1, 1, 1), ball(.05, -.03, .3, -.09)]), wax, 1], hat: [merge([(() => { const g = new THREE.SphereGeometry(.127, 16, 8, 0, 6.283, 0, 1.57); g.scale(.95, 1.05, 1.05); g.translate(0, .185, 0); return g; })(), cyl(.13, .135, .02, .19), bx(.15, .012, .1, 0, .188, .135)]), mat, 1], skirt: [limb([[.03, .168, .122], [-.08, .192, .142], [-.3, .2, .155], [-.6, .212, .172], [-.7, .215, .176]], 18), wax, 1], load: [merge([bx(.42, .28, .32, 0, .5, 0), cyl(.1, .1, .05, .33)]), mat, 1] };
-    this.p = {}; for (const k in parts) { const [g, m, c] = parts[k], im = new THREE.InstancedMesh(g, m, n * c); im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.frustumCulled = false; im.castShadow = !['eyes', 'hair', 'shoe'].includes(k); im.receiveShadow = true; im.count = n * c; scene.add(im); this.p[k] = im; for (let i = 0; i < n * c; i++) im.setColorAt(i, new THREE.Color('#fff')); }
-    this.look = []; this.base = new THREE.Matrix4(); this.m = new THREE.Matrix4(); this.t = new THREE.Matrix4(); this.zero = new THREE.Matrix4().makeScale(0, 0, 0); this.eul = new THREE.Euler(); this.hip = new THREE.Matrix4(); this.vis = [];
-  }
-  dress(i, o) {
-    const c = new THREE.Color(), set = (k, j, col) => { this.p[k].setColorAt(j, c.set(col)); this.p[k].instanceColor.needsUpdate = true; }; this.look[i] = o;
-    set('torso', i, o.top); set('print', i, o.top); set('skirt', i, o.legs); set('head', i, o.skin); set('eyes', i, '#d9d2c6'); set('hair', i, '#17120f'); set('wrap', i, o.hat || o.top); set('hat', i, o.hat || '#fff'); set('load', i, o.loadCol || '#c9a46a');
-    for (const s of [0, 1]) { const j = i * 2 + s; set('thigh', j, o.skirt ? o.skin : o.legs); set('shin', j, o.skirt ? o.skin : o.legs); set('shoe', j, '#1c1a19'); set('arm', j, o.top); set('fore', j, o.skin); }
-  }
-  randomLook(r) { const skirt = r() < .5, top = pick(r, CLOTH); return { skin: pick(r, SKIN), top, legs: skirt ? (r() < .6 ? top : pick(r, CLOTH)) : pick(r, TROUSER), skirt, hat: skirt && r() < .65 ? (r() < .7 ? top : pick(r, CLOTH)) : null, scale: .93 + r() * .13, load: skirt && r() < .22, loadCol: pick(r, ['#f2c316', '#c9a46a', '#3a78b8', '#d8412f', '#7fb23a']) }; }
-  hide(i) { if (this.vis[i] === false) return; this.vis[i] = false; for (const k in this.p) { const im = this.p[k], d = im.count / this.n; for (let s = 0; s < d; s++) im.setMatrixAt(i * d + s, this.zero); im.instanceMatrix.needsUpdate = true; } }
-  // pose: 0 walking or standing, 1 sitting on a motorbike, 2 talking with hands
-  put(i, x, y, z, a, phase, amp, pose = 0, lean = 0) {
-    const o = this.look[i], S = o.scale || 1, M = this.m, T = this.t, B = this.base, sit = pose === 1; this.vis[i] = true;
-    const rot = (parent, px, py, pz, rx, rz = 0) => { this.eul.set(rx, 0, rz); T.makeRotationFromEuler(this.eul); T.setPosition(px, py, pz); return M.multiplyMatrices(parent, T); };
-    B.makeRotationY(a); T.makeScale(S, S, S); B.multiply(T); B.setPosition(x, y + (sit ? -.12 : Math.abs(Math.sin(phase)) * .035 * amp), z);
-    const hip = this.hip.copy(rot(B, 0, .9, 0, lean + amp * .06)), P = this.p, set = (k, j) => P[k].setMatrixAt(j, M);
-    rot(hip, 0, 0, 0, 0); set(o.skirt ? 'print' : 'torso', i); P[o.skirt ? 'torso' : 'print'].setMatrixAt(i, this.zero); rot(hip, 0, .52, 0, -lean * .6 - amp * .05); set('head', i); set('eyes', i); if (o.skirt && o.hat) { set('wrap', i); P.hair.setMatrixAt(i, this.zero); P.hat.setMatrixAt(i, this.zero); } else { P.wrap.setMatrixAt(i, this.zero); if (o.hat) { set('hat', i); } else P.hat.setMatrixAt(i, this.zero); set('hair', i); } if (o.load && !sit) set('load', i); else P.load.setMatrixAt(i, this.zero);
-    if (o.skirt && !sit) { rot(B, 0, .92, 0, -Math.sin(phase) * .05 * amp); set('skirt', i); } else P.skirt.setMatrixAt(i, this.zero);
-    for (const s of [0, 1]) {
-      const g = s ? 1 : -1, j = i * 2 + s, sw = Math.sin(phase + (s ? Math.PI : 0)), th = sit ? -1.25 : -sw * (o.skirt ? .42 : .62) * amp, kn = sit ? 1.5 : Math.max(0, Math.cos(phase + (s ? Math.PI : 0))) * .85 * amp + .04;
-      rot(B, g * (sit ? .14 : .095), .9, 0, th, sit ? g * .22 : 0); set('thigh', j); const K = Crowd.k.copy(M); rot(K, 0, -.43, 0, kn); set('shin', j); set('shoe', j);
-      const talk = pose === 2 ? Math.sin(phase * 1.3 + s * 2) * .3 : 0, load = o.load && !sit && s, ar = sit ? -1.05 : load ? -2.75 : sw * .6 * amp + (pose === 2 ? -.5 + talk : 0), fo = sit ? -.35 : load ? -.35 : -.18 - .45 * amp - (pose === 2 ? .9 + talk : 0);
-      rot(hip, g * .226, .455, 0, ar, load ? -.32 : g * .09); set('arm', j); K.copy(M); rot(K, 0, -.29, 0, fo); set('fore', j);
-    }
-  }
-  flush() { for (const k in this.p) this.p[k].instanceMatrix.needsUpdate = true; }
-}
-Crowd.k = new THREE.Matrix4();
 
 // ---- vehicles ----
 const VEH = { // half length, half width, top speed (m/s), pull
@@ -153,11 +105,11 @@ class Peds {
       const dist = Math.hypot(o.x - focus.x, o.z - focus.z); let v = 0, face = null, pose = 0;
       if (danger && danger.v > 4) { const dx = o.x - danger.x, dz = o.z - danger.z, f = dx * danger.fx + dz * danger.fz, s = dx * danger.fz - dz * danger.fx; if (f > -1 && f < 4 + danger.v * .65 && Math.abs(s) < 2.3) { const g = s >= 0 ? 1 : -1; o.dodge = .55; o.dx = danger.fz * g; o.dz = -danger.fx * g; if (f < 3.4 && Math.abs(s) < 1.5) { o.x += o.dx * 1.4; o.z += o.dz * 1.4; if (danger.v > 9) scare++; } } }
       if (o.dodge > 0) { o.dodge -= dt; v = 5.2; o.x += o.dx * v * dt; o.z += o.dz * v * dt; face = Math.atan2(o.dx, o.dz); city.collide(o, .3); }
-      else if (o.chat > 0) { o.chat -= dt; face = Math.atan2(focus.x - o.x, focus.z - o.z); pose = 2; o.ph += dt * 3; }
+      else if (o.chat > 0) { o.chat -= dt; face = Math.atan2(focus.x - o.x, focus.z - o.z); pose = 2; }
       else if (o.spot) { const h = o.kind === 'queue' ? needs.water < 55 : night < .6 || needs.work > 40; o.off = !h; if (dist > 190 && i >= 14) { o.off = false; this.spawn(o, focus); return; } const dx = o.spot[0] - o.x, dz = o.spot[1] - o.z, d = Math.hypot(dx, dz); if (d > .2) { v = 1.4; o.x += dx / d * v * dt; o.z += dz / d * v * dt; face = Math.atan2(dx, dz); } else { face = o.spot[2] + Math.sin(o.ph * .2 + i) * .35; o.ph += dt * .8; pose = o.kind === 'stall' ? 2 : 0; } }
       else { o.off = night > .5 && i % 3 === 0 && needs.safe < 45; const s = o.s; o.s += o.f * o.sp * dt; if (o.s <= 1 || o.s >= o.e.L - 1) this.turn(o); this.goal(o); const dx = o.tx - o.x, dz = o.tz - o.z, d = Math.hypot(dx, dz); if (d > 1.2) o.s = s; if (d > .02) { v = Math.min(o.sp * 1.25, d / dt); o.x += dx / d * v * dt; o.z += dz / d * v * dt; if (d > .008) face = Math.atan2(dx, dz); v = o.sp; } if (dist < 60) city.collide(o, .22); if (dist > 118) this.spawn(o, focus); }
       if (face !== null) { let da = (face - (o.a || 0)) % 6.2832; if (da > Math.PI) da -= 6.2832; if (da < -Math.PI) da += 6.2832; o.a = (o.a || 0) + da * Math.min(1, dt * 7) || 0; }
-      o.amp = lerp(o.amp, v ? Math.min(1.35, .55 + v * .2) : 0, Math.min(1, dt * 8)); if (v) o.ph += dt * v * 4.2; if (o.off || dist > 125) this.crowd.hide(o.id); else this.crowd.put(o.id, o.x, city.h(o.x, o.z) + .02, o.z, o.a, o.ph, o.amp, pose);
+      const g = stride(v); o.amp = lerp(o.amp, g.amp, Math.min(1, dt * 8)); if (v) o.ph += dt * v * 6.28318 / g.len; if (o.off || dist > 125) this.crowd.hide(o.id); else this.crowd.put(o.id, o.x, city.h(o.x, o.z) + .02, o.z, o.a, o.ph, o.amp, pose);
     }); return scare;
   }
 }
