@@ -8,16 +8,30 @@ Open `index.html` through any web server, for example `python3 -m http.server` i
 | --- | --- |
 | `js/data.js` | Cities, missions, dialogue, facts with sources, and the weights that link levels to daily life. Edit or translate here. |
 | `data/*.json` | The four maps: streets, buildings, water, parks, trees and terrain |
+| `data/people/` | Character meshes, skeletons, skin and cloth textures |
 | `js/citymap.js` | Reads a map; street routing, collisions, ground height |
-| `js/materials.js` | Surfaces: ground, building fronts, foliage, water and sky |
+| `js/materials.js` | Surfaces: ground, building fronts, foliage, water and sky, plus wetness, puddles and headlights |
+| `js/glow.js` | Emissive maps: rooms behind windows, shop interiors, neon and light-box signs, LED screens |
+| `js/weather.js` | Clouds, mist, rain, storms, dust, wind and lightning, and the planar mirror for puddles and water |
+| `js/detail.js` | Procedural street and facade parts that load around the player: window bars, sills, shutters, shopfronts, kerbs, drains, stalls, grass |
+| `js/people.js`, `js/motion.js` | Rigged characters, fabric materials, walking and sitting poses, cloth simulation |
+| `js/vehicles.js` | Vehicle bodies, glass, cabins, wheels, drivers and painted sides |
 | `js/world.js` | Builds the 3D city from a map: buildings, landmarks, lamps, bridges, trees |
-| `js/render.js` | Contact shadows, glow and colour grading (computers only) |
-| `js/actors.js` | People, vehicles and traffic |
+| `js/render.js` | Volumetric fog, contact shadows, glow and colour grading (computers only) |
+| `js/actors.js` | Crowd behaviour, parked cars and traffic |
 | `js/audio.js` | Radio grooves, engine and signals, all generated in the browser |
 | `js/game.js` | Simulation, missions, driving, camera and screens |
 | `js/three.min.js` | three.js r149 (MIT, see `three.LICENSE.txt`) |
 
 Scores and weights are design choices, not measurements. Mission characters and events are invented; each "In the real world" note links to its source. No living politician is named.
+
+## Weather and graphics
+
+The weather changes by itself, with a mix that suits each city. Press R, or use the Pause menu, to pick clear, cloudy, mist, rain, storm or dust. The Pause menu also has a graphics setting. Automatic starts high and steps down on a slow device. Phones skip the puddle mirrors, the volumetric fog and the glow.
+
+## Characters
+
+Bodies, skeletons and base garments come from [MakeHuman](http://www.makehumancommunity.org) assets, released under CC0 1.0 (Data Collection AB, Joel Palmius, Jonas Hauquier). `tools/build_people.py`, `tools/simplify_people.mjs` (which uses meshoptimizer, MIT) and `tools/build_people_tex.py` turn them into the files in `data/people/`.
 
 ## Map data
 

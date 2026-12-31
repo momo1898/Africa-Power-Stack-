@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Power Stack City</title>
-<meta name="claude:search" content="An open-world 3D browser game set in the real downtowns of Kinshasa (Gombe), Lagos (Lagos Island), Nairobi (city centre) and Yaoundé (Centre ville), built from OpenStreetMap and Overture map data at true scale. You walk, drive, talk to people and take on missions that follow light, water, health and school up through six levels of power, then choose what changes. You win by raising collective wellbeing. Similar to a city driving adventure game, with no weapons.">
+<meta name="claude:search" content="An open-world 3D browser game set in the real downtowns of Kinshasa (Gombe), Lagos (Lagos Island), Nairobi (city centre) and Yaoundé (Centre ville), built from OpenStreetMap and Overture map data at true scale. People are rigged characters in simulated cloth, and rain, mist, storms and dust change the light, with puddles that mirror the street. You walk, drive, talk and take on missions that follow light, water, health and school up through six levels of power, then choose what changes. You win by raising collective wellbeing. Similar to a city driving adventure game, with no weapons.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
@@ -18,7 +18,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .btn{flex:none;min-height:46px;padding:0 20px;background:var(--sun);color:var(--ink);font:800 21px/1 var(--disp);letter-spacing:.01em}.btn:hover{background:#ffd83f}.btn.alt{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}.btn.alt:hover{background:rgba(127,127,127,.18)}
 [hidden]{display:none!important}
 #hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.75)}
-#place{position:absolute;left:calc(18px + var(--sal));top:calc(14px + var(--sat))}#place h2{font-size:34px}#place p{font-size:15px;font-weight:500}
+#place{position:absolute;left:calc(18px + var(--sal));top:calc(14px + var(--sat))}#place::before{content:"";position:absolute;inset:-60px -70px -46px -70px;background:radial-gradient(closest-side,rgba(16,20,24,.62),rgba(16,20,24,.34) 55%,transparent);z-index:-1}#place h2{font-size:34px}#place p{font-size:15px;font-weight:500}
 #push{display:flex;gap:4px;align-items:center;margin-top:6px;font-size:14px;font-weight:600}#push i{width:14px;height:14px;background:rgba(16,20,24,.55);box-shadow:inset 0 0 0 1.5px rgba(243,238,228,.7);transform:rotate(45deg) scale(.72)}#push i.on{background:var(--red);box-shadow:none}
 #well{position:absolute;right:calc(18px + var(--sar));top:calc(14px + var(--sat));width:212px;background:rgba(16,20,24,.86);padding:12px 14px;text-shadow:none;pointer-events:auto;display:block}
 #well:hover{background:var(--ink)}#well b{font:800 46px/.9 var(--disp);display:block;color:var(--sun)}#well small{font-size:13px;color:var(--paper)}
@@ -62,6 +62,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 @media(max-width:940px){#goal{top:auto;bottom:calc(214px + var(--sab));max-width:min(440px,92vw);width:max-content}.touch #goal{bottom:auto;top:calc(14px + var(--sat));left:auto;right:calc(12px + var(--sar));transform:none;max-width:52vw;padding:8px 10px;gap:8px}.touch #goal p{font-size:14.5px}.touch #push span{display:none}.touch #well{top:calc(116px + var(--sat));width:auto;padding:8px 12px}.touch #needs,.touch #trust{display:none}.touch #well b{font-size:30px}#toast{top:calc(200px + var(--sat))}.touch #toast{left:auto;right:calc(12px + var(--sar));transform:none;max-width:calc(100vw - 168px)}}
 @media(max-height:760px){#title{gap:10px;padding-top:calc(16px + var(--sat));padding-bottom:calc(14px + var(--sab))}#title .lead{margin-top:8px}#cities button{min-height:78px}}
 @media(max-width:1180px) and (min-width:681px){body:not(.touch) #say{bottom:calc(76px + var(--sab));width:min(430px,48vw)}body:not(.touch) #ask{bottom:calc(230px + var(--sab))}}
+@media(max-width:940px) and (min-width:681px){body:not(.touch) #ask{bottom:calc(284px + var(--sab))}}
 @media(max-width:680px){#place h2{font-size:26px}#place p{font-size:13px}#cities,#roles{grid-template-columns:repeat(2,minmax(0,1fr))}#cities span{display:none}#cities button{min-height:52px}#roles span{display:none}#roles button{min-height:46px}.trace div{grid-template-columns:minmax(0,1fr);gap:4px}.trace .lv{justify-self:start}.sk{grid-template-columns:minmax(0,1fr)}.nl{grid-template-columns:repeat(2,minmax(0,1fr))}.nl button{grid-template-columns:52px 1fr}.nl button em{display:none}.lvls{padding-left:44px}.lvls svg{width:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
