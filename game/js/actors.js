@@ -109,7 +109,7 @@ class Peds {
       else if (o.spot) { const h = o.kind === 'queue' ? needs.water < 55 : night < .6 || needs.work > 40; o.off = !h; if (dist > 190 && i >= 14) { o.off = false; this.spawn(o, focus); return; } const dx = o.spot[0] - o.x, dz = o.spot[1] - o.z, d = Math.hypot(dx, dz); if (d > .2) { v = 1.4; o.x += dx / d * v * dt; o.z += dz / d * v * dt; face = Math.atan2(dx, dz); } else { face = o.spot[2] + Math.sin(o.ph * .2 + i) * .35; o.ph += dt * .8; pose = o.kind === 'stall' ? 2 : 0; } }
       else { o.off = night > .5 && i % 3 === 0 && needs.safe < 45; const s = o.s; o.s += o.f * o.sp * dt; if (o.s <= 1 || o.s >= o.e.L - 1) this.turn(o); this.goal(o); const dx = o.tx - o.x, dz = o.tz - o.z, d = Math.hypot(dx, dz); if (d > 1.2) o.s = s; if (d > .02) { v = Math.min(o.sp * 1.25, d / dt); o.x += dx / d * v * dt; o.z += dz / d * v * dt; if (d > .008) face = Math.atan2(dx, dz); v = o.sp; } if (dist < 60) city.collide(o, .22); if (dist > 118) this.spawn(o, focus); }
       if (face !== null) { let da = (face - (o.a || 0)) % 6.2832; if (da > Math.PI) da -= 6.2832; if (da < -Math.PI) da += 6.2832; o.a = (o.a || 0) + da * Math.min(1, dt * 7) || 0; }
-      const g = stride(v); o.amp = lerp(o.amp, g.amp, Math.min(1, dt * 8)); if (v) o.ph += dt * v * 6.28318 / g.len; if (o.off || dist > 125) this.crowd.hide(o.id); else this.crowd.put(o.id, o.x, city.h(o.x, o.z) + .02, o.z, o.a, o.ph, o.amp, pose);
+      const g = stride(v); o.amp = lerp(o.amp, g.amp, Math.min(1, dt * 8)); if (v) o.ph += dt * v * 6.28318 / g.len; if (o.off || dist > 125) this.crowd.hide(o.id); else this.crowd.put(o.id, o.x, city.h(o.x, o.z) + .02, o.z, o.a || 0, o.ph, o.amp, pose);
     }); return scare;
   }
 }
